@@ -1,0 +1,44 @@
+# Render Blueprint for ORBITAL EYE (SIH26167)
+# Usage: push this file to the repo root, then Render Dashboard → New → Blueprint.
+# Provisions both services and auto-wires the frontend's API_URL to the backend.
+
+services:
+  # ---------------------------------------------------------------- backend
+  - type: web
+    name: sih26167-backend
+    runtime: python
+    region: oregon
+    plan: free
+    branch: main
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      # Demo mode: SQLite (note: ephemeral on Render — resets on redeploy,
+      # which is fine for the synthetic demo). For persistence, attach a
+      # Render Postgres and set ORBITAL_DATABASE_URL instead.
+      - key: ORBITAL_DATABASE_URL
+        value: sqlite:///./orbital_eye.db
+
+  # --------------------------------------------------------------- frontend
+  - type: web
+    name: sih26167-frontend
+    runtime: node
+    region: oregon
+    plan: free
+    branch: main
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    # package.json's start script pins port 3000; Render requires $PORT.
+    startCommand: npx next start -H 0.0.0.0 -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: API_URL
+        fromService:
+          type: web
+          name: sih26167-backend
+          envVarKey: RENDER_EXTERNAL_URL
