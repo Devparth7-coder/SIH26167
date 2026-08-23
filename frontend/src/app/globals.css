@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  background: #0a0e12;
+  color: #e8e4dc;
+  font-feature-settings: "tnum";
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2c3d51 #0e1319;
+}
+
+.panel {
+  @apply border border-ink-700 bg-ink-900/80;
+}
+
+.label {
+  @apply text-[10px] uppercase tracking-[0.18em] text-mute;
+}
+
+.btn {
+  @apply border border-ink-600 bg-ink-800 px-3 py-1.5 text-xs uppercase tracking-widest text-paper transition-colors hover:border-accent-dim hover:text-accent disabled:opacity-40 disabled:pointer-events-none;
+}
+
+.btn-primary {
+  @apply border-accent-dim bg-accent-faint text-accent hover:bg-accent-dim/30;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+@keyframes orbit-spin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

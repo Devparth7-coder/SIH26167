@@ -1,0 +1,16 @@
+[
+  {
+    "scene_id": "EXAMPLE_S2_SUBSET_20240115",
+    "path": "s2_20240115.tif",
+    "acquisition_date": "2024-01-15",
+    "bbox": [77.10, 28.50, 77.30, 28.70],
+    "band_indices": [1, 2, 3, 4],
+    "scale": 10000,
+    "gsd_m": 10,
+    "processing_level": "L2A",
+    "license": "Copernicus Sentinel data - free, full and open",
+    "source": "ESA Copernicus Sentinel-2 via Copernicus Data Space",
+    "data_class": "OBSERVED",
+    "notes": "Rename this file to manifest.json and place the GeoTIFF alongside it."
+  }
+]
